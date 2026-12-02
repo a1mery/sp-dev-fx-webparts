@@ -13,8 +13,9 @@ This web part demonstrates displaying the list of approval requests of Power Aut
 | Every SPFx version is only compatible with specific version(s) of Node.js. In order to be able to build this sample, please ensure that the version of Node on your workstation matches one of the versions listed in this section. This sample will not work on a different version of Node.|
 |Refer to <https://aka.ms/spfx-matrix> for more information on SPFx compatibility.   |
 
-![SPFx 1.15.2](https://img.shields.io/badge/SPFx-1.15.2-green.svg)
-![Node.js v16 | v14 | v12](https://img.shields.io/badge/Node.js-v16%20%7C%20v14%20%7C%20v12-green.svg) 
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
+![Node.js v22.14+](https://img.shields.io/badge/Node.js-v22.14%2B-green.svg)
+![Toolchain: Heft](https://img.shields.io/badge/Toolchain-Heft-green.svg)
 ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 ![Does not work with SharePoint 2019](https://img.shields.io/badge/SharePoint%20Server%202019-Incompatible-red.svg "SharePoint Server 2019 requires SPFx 1.4.1 or lower")
 ![Does not work with SharePoint 2016 (Feature Pack 2)](https://img.shields.io/badge/SharePoint%20Server%202016%20(Feature%20Pack%202)-Incompatible-red.svg "SharePoint Server 2016 Feature Pack 2 requires SPFx 1.1")
@@ -22,7 +23,7 @@ This web part demonstrates displaying the list of approval requests of Power Aut
 ![Hosted Workbench Compatible (with permissions)](https://img.shields.io/badge/Hosted%20Workbench-Compatible-yellow.svg "Requires API permissions")
 ![Compatible with Remote Containers](https://img.shields.io/badge/Remote%20Containers-Compatible-green.svg)
 
-> NodeJS version must match >=10.13.0 <11.0.0 on >=12.13.0 <13.0.0 or >=14.15.0 <15.0.0
+> Node.js 22.14.0 or later in the 22.x release line is supported.
 
 ## Prerequisites
 
@@ -39,7 +40,7 @@ For more information, see [docs](https://docs.microsoft.com/ja-jp/sharepoint/dev
 - From your command line, change your current directory to the directory containing this sample (`react-my-approvals`, located under `samples`)
 - in the command-line run:
   - `npm install`
-  - `gulp serve`
+  - `npm run start`
 
 > This sample can also be opened with [VS Code Remote Development](https://code.visualstudio.com/docs/remote/remote-overview). Visit https://aka.ms/spfx-devcontainer for further instructions.
 
@@ -51,6 +52,7 @@ For more information, see [docs](https://docs.microsoft.com/ja-jp/sharepoint/dev
 
 Version|Date|Comments
 -------|----|--------
+1.4|December 2, 2026|Upgraded to SPFx 1.24.2
 1.3|November 2, 2022|Updated to support responsive layouts; Upgraded to SPFx v1.15.2
 1.2|March 28, 2022|Upgraded to SPFx v1.14
 1.1|January 22, 2022|Updated to allow multiple environments to be selected

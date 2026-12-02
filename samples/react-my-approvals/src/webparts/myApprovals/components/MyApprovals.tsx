@@ -11,7 +11,7 @@ import {
   Spinner,
   SpinnerSize,
   Text
-} from 'office-ui-fabric-react';
+} from '@fluentui/react';
 import { WebPartTitle } from '@pnp/spfx-controls-react';
 
 import * as strings from 'MyApprovalsWebPartStrings';
@@ -24,10 +24,10 @@ const MyApprovals = ({
   environments,
   title,
   setTitle
-}: IMyApprovalsProps) => {
+}: IMyApprovalsProps): React.ReactElement => {
 
   const intl = useIntl();
-  const root = React.useRef<HTMLDivElement>();
+  const root = React.useRef<HTMLDivElement>(null);
   const [width, setWidth] = React.useState<number>(0);
   const [approvals, setApprovals] = React.useState<IMyApprovalsState[]>();
 
@@ -53,11 +53,11 @@ const MyApprovals = ({
             name: value.name,
             title: value.properties.title,
             requestDate: await httpService.convertUtcToLocal(value.properties.creationDate),
-            requestUser: value.properties.principals.filter((item) => item.id === value.properties.owner.id)[0].displayName,
+            requestUser: value.properties.principals.filter((item: { id: string; displayName: string }) => item.id === value.properties.owner.id)[0].displayName,
           }))))
       );
       handleResize();
-    })();
+    })().catch(console.error);
   }, [
     httpService,
     environments

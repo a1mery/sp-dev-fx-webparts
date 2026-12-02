@@ -9,6 +9,9 @@ node_modules
 # Build generated files
 dist
 lib
+lib-commonjs
+lib-dts
+lib-esm
 release
 solution
 temp
@@ -16,6 +19,8 @@ temp
 
 # Coverage directory used by tools like istanbul
 coverage
+jest-output
+.heft
 
 # OSX
 .DS_Store
