@@ -1,9 +1,11 @@
 {
   "@microsoft/generator-sharepoint": {
+    "useGulp": false,
     "plusBeta": false,
     "isCreatingSolution": true,
     "environment": "spo",
-    "version": "1.13.1",
+    "nodeVersion": "22.14.0",
+    "version": "1.24.2",
     "libraryName": "react-my-approvals",
     "libraryId": "35ebc939-0c57-456f-9fea-bc8f2bae3e58",
     "packageManager": "npm",

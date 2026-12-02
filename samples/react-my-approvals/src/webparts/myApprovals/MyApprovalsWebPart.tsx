@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDom from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import { IntlProvider } from 'react-intl';
 import { Version } from '@microsoft/sp-core-library';
 import { IPropertyPaneConfiguration } from '@microsoft/sp-property-pane';
@@ -8,7 +8,6 @@ import { PropertyFieldMultiSelect } from '@pnp/spfx-property-controls';
 
 import * as strings from 'MyApprovalsWebPartStrings';
 import MyApprovals from './components/MyApprovals';
-import { IMyApprovalsProps } from './components/IMyApprovalsProps';
 import HttpClientService from './services/HttpClientService';
 
 export interface IMyApprovalsWebPartProps {
@@ -18,27 +17,30 @@ export interface IMyApprovalsWebPartProps {
 
 export default class MyApprovalsWebPart extends BaseClientSideWebPart<IMyApprovalsWebPartProps> {
 
-  private httpService: HttpClientService;
-  private environments: string[];
+  private httpService!: HttpClientService;
+  private environments!: string[];
+  private root?: Root;
 
   public render(): void {
-    const element: React.ReactElement<IMyApprovalsProps> = React.createElement(
-      MyApprovals,
-      {
-        httpService: this.httpService,
-        displayMode: this.displayMode,
-        environments: this.properties.environments,
-        title: this.properties.title,
-        setTitle: (value: string) => {
+    const element = (
+      <MyApprovals
+        httpService={this.httpService}
+        displayMode={this.displayMode}
+        environments={this.properties.environments || []}
+        title={this.properties.title}
+        setTitle={(value: string) => {
           this.properties.title = value;
-        }
-      }
+        }}
+      />
     );
-    ReactDom.render(
+    if (!this.root) {
+      this.root = createRoot(this.domElement);
+    }
+    this.root.render(
       <IntlProvider locale={navigator.languages[0].substring(0, 2)}>
         {element}
-      </IntlProvider>,
-      this.domElement);
+      </IntlProvider>
+    );
   }
 
   protected async onInit(): Promise<void> {
@@ -52,7 +54,7 @@ export default class MyApprovalsWebPart extends BaseClientSideWebPart<IMyApprova
   }
 
   protected onDispose(): void {
-    ReactDom.unmountComponentAtNode(this.domElement);
+    this.root?.unmount();
   }
 
   protected get dataVersion(): Version {
@@ -78,7 +80,7 @@ export default class MyApprovalsWebPart extends BaseClientSideWebPart<IMyApprova
                       key: value,
                       text: value
                     })),
-                    selectedKeys: this.properties.environments
+                    selectedKeys: this.properties.environments || []
                   }
                 )
               ]
