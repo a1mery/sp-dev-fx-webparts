@@ -19,11 +19,12 @@
 
  This sample is optimally compatible with the following environment configuration:
 
- ![SPFx 1.21.1](https://img.shields.io/badge/SPFx-1.21.1-green.svg)
+ ![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
  ![Node.js v22](https://img.shields.io/badge/Node.js-v22-green.svg)
+ ![Toolchain Heft](https://img.shields.io/badge/Toolchain-Heft-green.svg)
  ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 
- This sample requires SPFx **1.21.1** and Node.js **22.14.0 or later, but earlier than 23.0.0**. SPFx 1.21.1 includes the fix for the SPFx 1.21.0 production CSS Modules regression that caused deployed web parts to lose their custom styles.
+ This sample requires SPFx **1.24.2** and Node.js **22.14.0 or later, but earlier than 23.0.0**.
 
 ## Applies to
 
@@ -43,6 +44,7 @@
  |1.0|February 7, 2026|Initial release|
  |1.1|September 12, 2026|Improved layout and visual feedback|
  |1.1.1|September 12, 2026|Updated to SPFx 1.21.1 to fix missing CSS Module styles in production deployments|
+ |1.1.2|December 6, 2026|Upgraded to SPFx 1.24.2|
 
 ## Prerequisites
 
@@ -66,7 +68,7 @@
 * From your command line, change your current directory to the directory containing this sample
 * in the command line run:
   * `npm install`
-  * `gulp serve`
+  * `npm run start`
 
 ## Features
 
