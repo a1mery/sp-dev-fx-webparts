@@ -2,7 +2,7 @@ import { Version } from "@microsoft/sp-core-library";
 import { type IPropertyPaneConfiguration } from "@microsoft/sp-property-pane";
 import { BaseClientSideWebPart } from "@microsoft/sp-webpart-base";
 import * as React from "react";
-import * as ReactDom from "react-dom";
+import { createRoot, type Root } from "react-dom/client";
 
 import DynamicPoll from "./components/DynamicPoll";
 import { SharePointService } from "../../services/SharePointService";
@@ -15,6 +15,7 @@ export interface DynamicPollWebPartProps {
 
 export default class DynamicPollWebPart extends BaseClientSideWebPart<DynamicPollWebPartProps> {
   private _sharePointService: SharePointService;
+  private _root: Root | undefined;
   private _pollItem: Poll | undefined = undefined;
   private _pollResults: PollResult[] = [];
   private _userVote: string | undefined = undefined;
@@ -29,7 +30,11 @@ export default class DynamicPollWebPart extends BaseClientSideWebPart<DynamicPol
       initialTotalVotes: this._totalVotes,
     });
 
-    ReactDom.render(element, this.domElement);
+    if (!this._root) {
+      this._root = createRoot(this.domElement);
+    }
+
+    this._root.render(element);
   }
 
   protected async onInit(): Promise<void> {
@@ -65,7 +70,7 @@ export default class DynamicPollWebPart extends BaseClientSideWebPart<DynamicPol
   }
 
   protected onDispose(): void {
-    ReactDom.unmountComponentAtNode(this.domElement);
+    this._root?.unmount();
   }
 
   protected get dataVersion(): Version {
