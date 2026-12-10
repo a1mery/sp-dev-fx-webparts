@@ -26,6 +26,9 @@
       "es2015.promise"
     ]
   },
+  "watchOptions": {
+    "excludeDirectories": ["**/teams", "**/temp/copilot"]
+  },
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx"

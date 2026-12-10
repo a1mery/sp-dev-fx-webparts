@@ -1,5 +1,5 @@
 import * as React from 'react';
-import * as ReactDom from 'react-dom';
+import { createRoot, Root } from 'react-dom/client';
 import { Version, DisplayMode } from '@microsoft/sp-core-library';
 import {
   IPropertyPaneConfiguration,
@@ -12,6 +12,8 @@ import { ModernGlossary, IModernGlossaryProps } from './components/ModernGlossar
 import { IModernGlossaryWebPartProps } from './models/IModernGlossaryWebPartProps';
 
 export default class ModernGlossaryWebPart extends BaseClientSideWebPart<IModernGlossaryWebPartProps> {
+  private root: Root | undefined;
+
   protected onInit(): Promise<void> {
     if (!this.properties.listName) {
       this.properties.listName = 'ModernGlossary';
@@ -33,7 +35,10 @@ export default class ModernGlossaryWebPart extends BaseClientSideWebPart<IModern
       }
     );
 
-    ReactDom.render(element, this.domElement);
+    if (!this.root) {
+      this.root = createRoot(this.domElement);
+    }
+    this.root.render(element);
   }
 
   protected onDisplayModeChanged(oldDisplayMode: DisplayMode): void {
@@ -42,7 +47,8 @@ export default class ModernGlossaryWebPart extends BaseClientSideWebPart<IModern
   }
 
   protected onDispose(): void {
-    ReactDom.unmountComponentAtNode(this.domElement);
+    this.root?.unmount();
+    this.root = undefined;
   }
 
   protected get dataVersion(): Version {
