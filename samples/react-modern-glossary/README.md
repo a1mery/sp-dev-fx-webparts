@@ -11,8 +11,9 @@ A dynamic SharePoint Framework (SPFx) web part that displays an A-Z indexed, acc
 
 This sample is optimally compatible with the following environment configuration:
 
-![SPFx 1.23.0](https://img.shields.io/badge/SPFx-1.23.0-green.svg)
-![Node.js v22](https://img.shields.io/badge/Node.js-v22-green.svg)
+![SPFx 1.24.2](https://img.shields.io/badge/SPFx-1.24.2-green.svg)
+![Node.js v24](https://img.shields.io/badge/Node.js-v24-green.svg)
+![Toolchain Heft](https://img.shields.io/badge/Toolchain-Heft-green.svg)
 ![Compatible with SharePoint Online](https://img.shields.io/badge/SharePoint%20Online-Compatible-green.svg)
 
 ## Applies to
@@ -40,6 +41,7 @@ This sample is optimally compatible with the following environment configuration
 | Version | Date            | Comments         |
 | ------- | --------------- | ---------------- |
 | 1.0     | August 8, 2026  | Initial release  |
+| 1.1     | December 10, 2026 | Upgraded to SPFx 1.24.2 |
 
 ## Minimal Path to Awesome
 
